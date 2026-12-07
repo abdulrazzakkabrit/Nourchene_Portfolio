@@ -66,13 +66,16 @@
     return (time - ramp / 2) / (1 - ramp);
   }
 
-  function keyframesAlong(path, perch, origin, initialScale) {
+  function keyframesAlong(path, perch, origin, initialScale, frame) {
     const distances = [0];
     for (let index = 1; index < path.length; index += 1) {
       distances.push(distances[index - 1] + distance(path[index - 1], path[index]));
     }
     const length = distances.at(-1);
     let segment = 1;
+    const relative = CSS.supports('width', '1cqw');
+    const horizontal = x => relative ? `${(100 * x / frame.width).toFixed(4)}cqw` : `${x.toFixed(3)}px`;
+    const vertical = y => relative ? `${(100 * y / frame.height).toFixed(4)}cqh` : `${y.toFixed(3)}px`;
 
     return Array.from({ length: 132 }, (_, index) => {
       const offset = index / 131;
@@ -84,7 +87,7 @@
       const x = before.x + (after.x - before.x) * step - perch.x;
       const y = before.y + (after.y - before.y) * step - perch.y;
       const scale = initialScale + (1 - initialScale) * offset ** 2 * (3 - 2 * offset);
-      return { offset, transformOrigin: origin, transform: `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) scale(${scale.toFixed(4)})` };
+      return { offset, transformOrigin: origin, transform: `translate3d(${horizontal(x)}, ${vertical(y)}, 0) scale(${scale.toFixed(4)})` };
     });
   }
 
@@ -113,21 +116,14 @@
     const clearance = Math.max(42, Math.max(targetRect.width, targetRect.height) * .58);
     const path = pathAroundViewport(frame, start, perch, clearance);
     const origin = `${perch.x - targetRect.left}px ${perch.y - targetRect.top}px`;
-    const frames = keyframesAlong(path, perch, origin, startRect.width / perchRect.width);
+    const frames = keyframesAlong(path, perch, origin, startRect.width / perchRect.width, frame);
     const animation = target.animate(frames, { duration: 2180, easing: 'linear', fill: 'both' });
-    const viewport = window.visualViewport;
     const stop = () => cancel(root);
     const flight = { animation, cleanUp: () => {
-      window.removeEventListener('resize', stop);
-      viewport?.removeEventListener('resize', stop);
-      viewport?.removeEventListener('scroll', stop);
       reducedMotion.removeEventListener?.('change', stop);
     } };
     flights.set(root, flight);
     root.setAttribute('data-flying', 'true');
-    window.addEventListener('resize', stop);
-    viewport?.addEventListener('resize', stop);
-    viewport?.addEventListener('scroll', stop);
     reducedMotion.addEventListener?.('change', stop);
     animation.onfinish = () => {
       if (flights.get(root) === flight) cancel(root);

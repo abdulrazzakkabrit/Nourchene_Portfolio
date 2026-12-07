@@ -173,7 +173,6 @@
     const height = `${viewport.height}px`;
     const top = `${viewport.offsetTop}px`;
     if (root.style.getPropertyValue('--guide-viewport-height') === height && root.style.getPropertyValue('--guide-viewport-top') === top) return;
-    if (root.style.getPropertyValue('--guide-viewport-height')) window.PortfolioGuideMotion?.cancel(root);
     root.style.setProperty('--guide-viewport-height', height);
     root.style.setProperty('--guide-viewport-top', top);
   }
