@@ -1,0 +1,22 @@
+Nourchene Dridi’s portfolio guide
+
+The guide plays synthetic narrations of the portfolio text. The audio files were generated for this site.
+
+English and French
+Kokoro-82M by hexgrad, Apache License 2.0. English uses af_heart and French uses ff_siwis.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+https://www.apache.org/licenses/LICENSE-2.0
+
+French voice source
+The SIWIS French Speech Synthesis Database, CC BY 4.0. Junichi Yamagishi, Pierre-Edouard Honnet, Philip N. Garner and Alexandros Lazaridis.
+https://doi.org/10.7488/ds/1705
+https://creativecommons.org/licenses/by/4.0/
+
+The Kokoro model also credits Koniwa, CC BY 3.0.
+https://github.com/koniwa/koniwa
+https://creativecommons.org/licenses/by/3.0/
+
+Tunisian Derja
+The Derja text was narrated with an Emirati Arabic feminine voice. Arabic (Emirati Female) – Piper TTS model by vadimbelsky, distributed under the MIT license. Model revision f89f1aec8e6486871ffdf8d878c5a39eaf918d60.
+https://huggingface.co/vadimbelsky/arabic-emirati-female-piper

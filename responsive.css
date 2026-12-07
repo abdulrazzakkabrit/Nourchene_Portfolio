@@ -1,0 +1,215 @@
+/* Shared rhythm for the page content, from narrow phones to large displays. */
+body, main > :is(#about, #skills, #experience, #project-orb, #projects, #education, #contact) {
+  background: var(--page-background, #000);
+}
+
+#project-orb .project-orb-stage {
+  background: radial-gradient(ellipse at 50% 43%, #0d151e 0%, #040609 49%, #000 81%);
+}
+
+main {
+  --section-space: clamp(2.75rem, 6vw, 5rem);
+  --card-gap: clamp(.75rem, 1.7vw, 1.375rem);
+}
+main > section { padding-block: var(--section-space); }
+main :is(.about-grid, .contact-grid, .skill-cats, .proj-grid, .two) > * { min-width: 0; }
+main :is(.role, .sec-head h2, .skill-card h3, .proj h3) { text-wrap: balance; }
+main :is(.about-grid p, .contact p, .proj p, .build-implementation, .tl-details li) { text-wrap: pretty; }
+main .sec-head { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+main :is(.skill-cats, .proj-grid) { gap: var(--card-gap); }
+main .fact { align-items: baseline; }
+main .fact .k { flex-shrink: 0; }
+main .fact .v { min-width: 0; overflow-wrap: anywhere; }
+main .tl { grid-template-columns: var(--experience-columns); align-items: start; gap: var(--card-gap); }
+main .tl-list { display: grid; min-width: 0; gap: .55rem; }
+main .tl-item {
+  --row-pad: clamp(.9rem, 2.1vw, 1.55rem);
+  min-width: 0;
+  padding: 0;
+  border-radius: 16px;
+}
+main .tl-item::before { content: none; }
+main .tl-heading { margin: 0; }
+main .tl-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .22rem .7rem;
+  width: 100%;
+  min-height: 56px;
+  padding: .8rem var(--row-pad);
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+main .tl-role { font: 600 1rem/1.35 var(--display); }
+main .tl-toggle .tl-co { grid-column: 1; grid-row: 2; color: var(--ink-soft); font: 500 .9rem/1.4 var(--sans); }
+main .tl-chevron {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  place-items: center;
+  justify-self: end;
+  width: 28px;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+main .tl-chevron::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+main .tl-toggle:focus-visible { outline-offset: -3px; }
+main .tl-toggle[aria-expanded="true"] { background: #b6d2f00a; }
+main .tl-toggle[aria-expanded="true"] .tl-chevron { background: var(--accent); color: var(--accent-ink); }
+main .tl-toggle[aria-expanded="true"] .tl-chevron::after { transform: translateY(2px) rotate(225deg); }
+
+main .tl-preview {
+  display: grid;
+  align-self: stretch;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-2);
+}
+/* All detail states size the same grid cell, keeping the page in place on hover. */
+main .tl-preview > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: clamp(1rem, 2.45vw, 1.75rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+main .tl-preview > .is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+main .tl-preview-hint { display: grid; align-content: center; justify-items: start; }
+main .tl-preview-hint p { max-width: 40ch; margin: .55rem 0 0; color: var(--ink-soft); }
+main .tl-details:focus-visible { outline-offset: -3px; }
+main .tl-detail-title { margin-bottom: .35rem; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.2; }
+main .tl-date { display: block; line-height: 1.5; }
+main .tl-details ul { max-width: 79ch; margin-block: .7rem .9rem; padding-inline-start: 1.1rem; color: var(--ink-soft); }
+main .tl-details li + li { margin-top: .4rem; }
+main .tl-details li::marker { color: var(--accent); }
+@media (hover: hover) {
+  main .tl-toggle:hover { background-color: #b6d2f00d; }
+  main .tl-toggle:hover .tl-chevron { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main .tl-chevron { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+  main .tl-chevron::after { transition: transform .3s ease; }
+  main .tl-preview > * {
+    transform: translateY(7px);
+    transition: opacity .16s ease, transform .38s cubic-bezier(.2,.7,.25,1), visibility 0s .16s;
+  }
+  main .tl-preview > .is-active { transform: none; transition-duration: .38s, .38s, 0s; transition-delay: 0s; }
+}
+@media (max-width: 640px) and (any-hover: none) and (pointer: coarse) {
+  main .tl-preview:not(.has-selection) .tl-details { display: none; }
+}
+@media (max-width: 640px) and (any-hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  main .tl-preview > .tl-details.is-active { animation: tl-touch-details-in .38s ease-out; }
+  @keyframes tl-touch-details-in { from { opacity: 0; transform: translateY(7px); } }
+}
+main .tl-tags { row-gap: .4rem; }
+main .proj h3 { justify-content: space-between; line-height: 1.2; }
+main .proj-kicker { line-height: 1.5; }
+main .contact-list a { min-height: 48px; }
+footer.wrap { align-items: center; padding-right: 56px; }
+
+@media (min-width: 840px) {
+  main .tl-chevron::after { transform: translateX(-1px) rotate(-45deg); }
+  main .tl-toggle[aria-expanded="true"] .tl-chevron::after { transform: translateX(1px) rotate(-45deg); }
+}
+@media (min-width: 1050px) {
+  main .proj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main .proj { padding: clamp(1.25rem, 2vw, 1.65rem); }
+}
+
+/* At tablet sizes give each experience card a full text column before using two-up charts. */
+@media (min-width: 641px) and (max-width: 839px) {
+  main .about-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.25rem; }
+  main .experience-card { padding: 1.35rem; }
+  main .build-link, main .experience-tools-toggle { display: inline-flex; align-items: center; min-height: 44px; }
+  main .two { gap: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  main .hero-in { padding-block: clamp(1.5rem, 6.8vw, 2.25rem) 2rem; }
+  main .portrait-wrap { width: clamp(96px, 26vw, 128px); margin-block: 9px 23px; }
+  main .portrait-wrap::after { inset: -15px; }
+  main h1.name { font-size: clamp(2.35rem, 10.1vw, 3.8rem); }
+  main .role { margin-top: .55rem; line-height: 1.4; }
+  main .lede { max-width: 42ch; margin-block: 1rem; line-height: 1.52; }
+  main .hero-links { margin-top: 1.125rem; }
+  main .hero-stat { align-content: start; border-radius: 16px; }
+  main .hero-stat small { line-height: 1.4; }
+  main .sec-head { gap: 10px; }
+  main .sec-head h2 { font-size: clamp(1.85rem, 7.7vw, 2.55rem); line-height: 1.08; }
+  main .about-grid { gap: 1.25rem; }
+  main .two { gap: 2rem; }
+  main :is(.skill-card, .proj, .facts, .experience-card) { border-radius: 18px; }
+  main .fact { padding: .7rem .875rem; }
+  main .tl-toggle { gap: .14rem .65rem; }
+  main .tl-toggle .tl-co { font-size: .86rem; }
+  main .tl-role { font-size: .97rem; }
+  main .tl-date, main .edu-date { font-size: .79rem; }
+  footer.wrap { display: grid; gap: 3px; padding-block: 1rem max(1.5rem, env(safe-area-inset-bottom, 0px)); padding-right: 66px; }
+}
+
+@media (max-width: 380px) {
+  main .cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .cta-row .btn { font-size: .85rem; min-height: 48px; line-height: 1.25; }
+  main .hero-stat { padding: .625rem .75rem; }
+  main .chip, main .soft, main .build-stack li { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* Use the extra horizontal space on short screens without changing the reading order. */
+@media (min-width: 600px) and (max-height: 520px) and (orientation: landscape) {
+  main .hero-in {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: 'portrait intro' 'name intro' 'role actions' 'skills facts';
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+    padding-block: 1.5rem;
+  }
+  main .portrait-wrap { grid-area: portrait; width: 76px; margin: 0 0 17px; }
+  main .portrait-wrap::after { inset: -12px; }
+  main h1.name { grid-area: name; font-size: clamp(2.1rem, 5vw, 3rem); }
+  main .role { grid-area: role; font-size: .96rem; margin-block: .5rem; line-height: 1.4; }
+  main .skills-reel { grid-area: skills; align-self: start; margin: .4rem 0 0; }
+  main .lede { grid-area: intro; align-self: end; margin: 0; }
+  main .cta-row { grid-area: actions; margin-block: .6rem; }
+  main .hero-links { grid-area: facts; margin: 0; }
+  main .hero-stat { display: grid; gap: .4rem; padding: .7rem; }
+  main .hero-stat small { font-size: .78rem; }
+}
+
+@media (orientation: landscape) {
+  main .wrap, footer.wrap {
+    --content-edge: 44px;
+    width: auto;
+    margin-inline:
+      max(var(--content-edge), env(safe-area-inset-left, 0px), calc((100% - var(--max)) / 2))
+      max(var(--content-edge), env(safe-area-inset-right, 0px), calc((100% - var(--max)) / 2));
+  }
+}
+@media (orientation: landscape) and (max-width: 900px) {
+  main .wrap, footer.wrap { --content-edge: 24px; }
+}
+@media (orientation: landscape) and (max-width: 640px) {
+  main .wrap, footer.wrap { --content-edge: 16px; }
+}
