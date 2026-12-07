@@ -197,7 +197,13 @@ header.hero::before {
   pointer-events: none;
 }
 .portrait-wrap::after { inset: -20px; border: 1px solid #aac7e524; }
+.portrait-wrap {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .portrait {
+  pointer-events: none;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
