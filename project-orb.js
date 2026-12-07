@@ -330,7 +330,8 @@
   let inView = false;
   let frame;
   let lastTime;
-  let elapsed = 0;
+  const turnDuration = 72000;
+  let azimuth = .3;
   let arrival = 0;
   let dispersion = 0;
   const focusWeights = new Float32Array(featured.length);
@@ -367,7 +368,6 @@
     const centerX = width * .5;
     const centerY = height * (.45 - .81 * (1 - entered) ** 3);
     const shellOpacity = .28 + .72 * entered;
-    const azimuth = elapsed * .00016 + .3;
     const azimuthCos = Math.cos(azimuth);
     const azimuthSin = Math.sin(azimuth);
     const tiltCos = Math.cos(.27);
@@ -426,15 +426,23 @@
 
   function paint(time) {
     frame = undefined;
-    if (!width || !height) return;
+    if (!width || !height || document.hidden) {
+      lastTime = undefined;
+      return;
+    }
+    const idle = !expanded && arrival === 1 && dispersion === 0;
+    if (idle && inView && !reducedMotion.matches && lastTime !== undefined && time - lastTime < 30) {
+      scheduleFrame();
+      return;
+    }
     if (expanded) constellationHeight = points.clientHeight;
-    const elapsedFrame = lastTime === undefined ? 16 : Math.min(time - lastTime, 32);
+    const elapsedFrame = lastTime === undefined ? 16 : Math.min(time - lastTime, 64);
     lastTime = time;
     if (reducedMotion.matches) {
       arrival = 1;
       dispersion = expanded ? 1 : 0;
     } else if (inView) {
-      elapsed += elapsedFrame;
+      if (!expanded) azimuth = (azimuth + 2 * Math.PI * elapsedFrame / turnDuration) % (2 * Math.PI);
       arrival = Math.min(1, arrival + elapsedFrame / 1120);
       dispersion = expanded ? Math.min(1, dispersion + elapsedFrame / 800) : Math.max(0, dispersion - elapsedFrame / 700);
     }
@@ -456,7 +464,7 @@
     drawStars(lightMode);
     drawParticles(arrival, dispersion, lightMode);
     const transitioning = arrival < 1 || dispersion !== Number(expanded) || refocusing;
-    if (inView && !reducedMotion.matches && (transitioning || (!expanded && elapsed < 4800))) scheduleFrame();
+    if (inView && !reducedMotion.matches && (transitioning || !expanded)) scheduleFrame();
     else lastTime = undefined;
   }
 
@@ -474,6 +482,10 @@
     inView = true;
     stage.classList.add('is-arrived');
   }
+  document.addEventListener('visibilitychange', () => {
+    lastTime = undefined;
+    if (!document.hidden && inView) scheduleFrame();
+  });
   document.addEventListener('portfolio:theme', scheduleFrame);
   reducedMotion.addEventListener('change', scheduleFrame);
   resize();

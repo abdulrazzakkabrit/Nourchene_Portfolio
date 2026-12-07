@@ -176,7 +176,7 @@ header.hero::before {
   @keyframes hero-appear {
     from { opacity: .14; transform: translateY(9px); }
   }
-  .hero-in > :where(.portrait-wrap, .name, .role, .skills-reel, .lede, .cta-row, .hero-links) {
+  .hero-in > :where(.name, .role, .skills-reel, .lede, .cta-row, .hero-links) {
     animation: hero-appear 270ms cubic-bezier(.2,.7,.25,1) var(--hero-delay, 0ms) backwards;
   }
   .hero-in > .name { --hero-delay: 45ms; }
